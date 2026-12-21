@@ -31,6 +31,6 @@
     }
   });
   ipcRenderer.on('video:durationAnalyzed', (event, duration) => {
-    document.getElementById('#results').textContent = `Video Duration: ${duration}`;
+    document.getElementById('#results').textContent = `Video Duration: ${duration} seconds`;
   });
 </script>

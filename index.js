@@ -19,8 +19,12 @@ const mainWindow = new BrowserWindow({
 });
 ipcMain.on('video:submit', (event, path)=>{
     ffmpeg.ffprobe(path,(err, metadata)=>{
-        const duration = metadata.format.duration;
-        console.log('Video duration is:', duration);
-        event.reply('video:durationAnalyzed', duration);
+        if (err) {
+            console.log(err);
+            return;
+        } 
+            const duration = metadata.format.duration;
+            console.log('Angelo Salvo\'s Video duration is:', duration);
+            event.reply('video:durationAnalyzed', duration);
     });
 });
