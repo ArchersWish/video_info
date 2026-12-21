@@ -24,7 +24,7 @@ ipcMain.on('video:submit', (event, path)=>{
             return;
         } 
             const duration = metadata.format.duration;
-            console.log('Angelo Salvo\'s Video duration is:', duration);
+            console.log('Angelo Salvo\'s Video was', duration);
             event.reply('video:durationAnalyzed', duration);
     });
 });
